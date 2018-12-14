@@ -492,6 +492,7 @@ void rfPacketReceived(CCPACKET *packet)
     // packet.data[1];   // First data byte
     // packet.data[2];   // Second data byte
     // ...
+    // packet.data[60];  // The maximum data byte you can receive per pacet
   }
 }
 
