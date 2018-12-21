@@ -2,23 +2,26 @@ Timers are particularly useful when a trigger, independent of the CPU, is needed
 
 Timer_0, provided by the "timer0a5.h" library contains the following instructions:
 
-`timer0a5.start(milisec);` //"millisec" are how many milliseconds (up to 2000) until the timer triggers
+```C++
+timer0a5.start(milisec); //"millisec" are how many milliseconds (up to 2000) until the timer triggers
 
-`timer0a5.attachInterrupt(isrTimer);` //triggers isrTimer function interrupt when the timer reached "millisec"
+timer0a5.attachInterrupt(isrTimer); //triggers isrTimer function interrupt when the timer reached "millisec"
 
-`timer0a5.halt();` //halts the timer
+timer0a5.halt(); //halts the timer
 
-`timer0a5.resume();` //resumes the timer where halt has stopped
+timer0a5.resume(); //resumes the timer where halt has stopped
 
-`timer0a5.reset();` //resets the timer from the beginning
+timer0a5.reset(); //resets the timer from the beginning
 
-`timer0a5.overflow();` //a bool function returning when the timer ticked/reached "millisec"
-
+timer0a5.overflow(); //a bool function returning when the timer ticked/reached "millisec"
+```
 
 Timer_1, provided by the "timer1a0.h" library contains the following instructions:
 
-`timer1a0.start(milisec);` //"millisec" are how many milliseconds (up to 2000) until the timer triggers
+```C++
+timer1a0.start(milisec); //"millisec" are how many milliseconds (up to 2000) until the timer triggers
 
-`timer1a0.attachInterrupt(isrTimer);` //triggers isrTimer function interrupt when the timer reached millisec
+timer1a0.attachInterrupt(isrTimer); //triggers isrTimer function interrupt when the timer reached millisec
 
-`timer1a0.stop();` //halts the timer
+timer1a0.stop(); //halts the timer
+```
