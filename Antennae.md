@@ -1,4 +1,4 @@
-panStamps can be equipped with simple wire antennae, which are often the best option for enclosed circuits and space constrained applications. PCB and ceramic antennae can be adopted as well by the carrier board, and also any other kind of external aerials. Research well the type of antenna you wish to use in your application to get the best results (range, power consumption, impedance, interference).
+panStamps can be equipped with simple wire antennae, which are often the best option for enclosed circuits and space constrained applications. PCB and ceramic antennae can be adopted as well by the carrier board, and also any other kind of external aerials. Research well the type of antenna you wish to use in your application to get the best results (range, power consumption, impedance, interference). All is based on the formula: λ=c/f where λ is wavelength in meters, c is speed of light and f is frequency in Hz.
 
 ## Antenna lengths
 
