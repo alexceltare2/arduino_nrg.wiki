@@ -7,9 +7,9 @@ timer0a5.start(milisec); //"millisec" are how many milliseconds (up to 2000) unt
 
 timer0a5.attachInterrupt(isrTimer); //triggers isrTimer function interrupt when the timer reached "millisec"
 
-timer0a5.halt(); //halts the timer
+timer0a5.halt(); //halts/stops the timer
 
-timer0a5.resume(); //resumes the timer where halt has stopped
+timer0a5.resume(); //resumes/continue the timer where halt was left off
 
 timer0a5.reset(); //resets the timer from the beginning
 
