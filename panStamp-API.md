@@ -8,11 +8,14 @@ This is the API containing all basic core and radio functions. **PANSTAMP** is t
  * [sleep](#sleep)
  * [sleepSec](#sleepsec)
  * [wakeUp](#wakeup)
+ * [WirelessBoot](#wirelessboot)
  * [attachInterrupt](#attachinterrupt)
  * [setHighTxPower](#sethightxpower)
  * [setLowTxPower](#setlowtxpower)
+ * [delayClockCycles](#delayclockcycles)
  * [getVcc](#getvcc)
  * [getTemp](#getTemp)
+ * [getUID](#getuid)
 * [Radio functions](#radio-functions)
  * [radio.setCarrierFreq](#setcarrierfreq)
  * [radio.setChannel](#setchannel)
@@ -21,6 +24,7 @@ This is the API containing all basic core and radio functions. **PANSTAMP** is t
  * [radio.setCCregs](#setccregs)
  * [radio.disableAddressCheck](#disableaddresscheck)
  * [radio.enableAddressCheck](#enableaddresscheck)
+ * [radio.enableCCA](#enablecca)
  * [radio.sendData](#senddata)
  * [radio.receiveData](#receivedata)
 
@@ -170,6 +174,30 @@ void myISR()
 }
 ```
 ***
+
+## wirelessBoot
+
+```C++
+void enableWirelessBoot(bool ena)
+void goToWirelessBoot(void)
+```
+
+**Description**
+
+Enables or Disables the Wireless Bootloader functionality when the module starts as well as going in Wireless boot mode.
+
+**Parameters**
+
+**ena** : true for Enable or false for Disable. Switches the Wireless Bootloader.
+
+**Example**
+
+```C++
+panstamp.enableWirelessBoot(true); //Enable wireless bootloader 
+panstamp.goToWirelessBoot(); //Start wireless bootloader
+```
+
+***
 ## attachInterrupt
 
 ```C++
@@ -241,6 +269,26 @@ None
 panstamp.setLowTxPower();  // Enter low Tx power mode
 ```
 ***
+## delayClockCycles
+
+```C++
+void delayClockCycles(uint16_t n)
+```
+
+**Description**
+
+Creates a delay based on the MCU's clock cycle for fine precision timings. The source of the clock cycle is MCLK.
+
+**Parameters**
+
+**n** : 2-byte clock cycles to wait (2-byte hex number/65535 decimal number)
+
+**Example**
+
+```C++
+panstamp.core.delayClockCycles(0xFFFF);  // 65535 clock cycles x f_MCLK = delay in sec
+```
+***
 ## getVcc
 
 ```C++
@@ -292,8 +340,39 @@ int DegF = ((analogRead(A10) - 630) * 761) / 1024; //Fahrenheit
 Serial.print("Internal MCU Temperature: "); 
 Serial.print(DegC); Serial.println("*C"); //Replace with desired scale
 ```
-
 ***
+## getUID
+
+```C++
+void getUID(uint8_t *buffer)
+```
+
+**Description**
+
+Read Die Record from Device Descriptor memory and build UID.
+
+**Parameters**
+
+***buffer**: pointer to a variable where the value is stored (8-byte word)
+
+**Example (Complete UID)**
+
+```C++
+Serial.print("Long UID: ");
+  panstamp.core.getUID(my_uid); //Pass the UID to a variable called "my_uid"
+  for (int i=0; i<=7; i++) { 
+    char buf[16];
+    sprintf(buf, "%.2X",my_uid[i]);  //Convert the UID in a nicely readable HEX format
+    Serial.print(buf); Serial.print(" ");
+  }
+  Serial.println("");
+```
+**Example (Short UID)**
+
+```C++
+Serial.print(" Short UID: ");
+Serial.println(panstamp.core.getShortUID());
+```
 # Radio functions
 
 These functions (methods) are available from the radio object, owned by the panstamp object (panstamp.radio). This radio API manages everything related to RF communications (radio configurations, transmissions, receptions).
@@ -442,6 +521,25 @@ None
 panstamp.radio.enableAddressCheck();  // Enable address check
 ```
 ***
+## enableCCA
+
+```C++
+void enableCCA(bool enable)
+```
+
+**Description**
+
+Enables the Clear Channel Assessment (CCA) that is used to indicate if the channel you are transmitting on is busy or free.
+
+**Parameters**
+
+**enable**: true for Enabling the functionality, false for Disabling it.
+
+**Example**
+```C++
+panstamp.radio.enableCCA(true);  // Enable CCA functionality
+```
+***
 ## sendData
 
 ```C++
@@ -525,3 +623,11 @@ void setup()
   panstamp.setPacketRxCallback(rfPacketReceived);
 }
 ```
+***
+# See also
+
+* [Timer API](https://github.com/panStamp/panstamp/wiki/Timer-API)
+* [EEPROM API](https://github.com/panStamp/panstamp/wiki/Information-memory-(EEPROM)-API)
+* [RTC API](https://github.com/panStamp/panstamp/wiki/RTC-API)
+* [FHSS](https://github.com/panStamp/panstamp/wiki/FHSS)
+* [Low power mode](https://github.com/panStamp/panstamp/wiki/Low-power-mode)
