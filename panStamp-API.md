@@ -626,8 +626,8 @@ void setup()
 ***
 # See also
 
-* [Timer API](https://github.com/panStamp/panstamp/wiki/Timer-API)
-* [EEPROM API](https://github.com/panStamp/panstamp/wiki/Information-memory-(EEPROM)-API)
-* [RTC API](https://github.com/panStamp/panstamp/wiki/RTC-API)
-* [FHSS](https://github.com/panStamp/panstamp/wiki/FHSS)
-* [Low power mode](https://github.com/panStamp/panstamp/wiki/Low-power-mode)
+* [Timer API](https://github.com/alexceltare2/wiki/Timer-API)
+* [EEPROM API](https://github.com/alexceltare2/wiki/Information-memory-(EEPROM)-API)
+* [RTC API](https://github.com/alexceltare2/wiki/RTC-API)
+* [FHSS](https://github.com/alexceltare2/wiki/FHSS)
+* [Low power mode](https://github.com/alexceltare2/wiki/Low-power-mode)
