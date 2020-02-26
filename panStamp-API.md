@@ -323,7 +323,7 @@ int getTemp(void)
 
 **Description**
 
-Returns the MCU/Ambient temperature (temp) in ºC. It's not the most accurate/stable way to measure ambient temperature, but it's there.
+Returns the MCU/Ambient temperature (temp) in ºC. It's not the most accurate/stable way to measure ambient temperature, but it's there. Be advised that the measurement is very sensitive to voltage differences and reference switches. 
 
 **Parameters**
 
