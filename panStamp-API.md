@@ -344,14 +344,14 @@ int DegF = ((analogRead(A10) - 630) * 761) / 1024; //Fahrenheit
 Serial.print("Internal MCU Temperature: "); 
 Serial.print(DegC); Serial.println("*C"); //Replace with desired scale
 ```
-**Example (chip calibrated)**
+**Example (chip calibrated for 2.0V ref.)**
 
 ```C++
 //See chip datasheet for specific addresses. You may need to add or subtract degrees to calibrate even further.
 #define CAL_ADC_20T30   *((uint16_t *)0x1A1E)
 #define CAL_ADC_20T85   *((uint16_t *)0x1A20)
 analogReference(INTERNAL2V0);
-flaot cal_temp_20 = (analogRead(A10) - CAL_ADC_20T30)*((85.0 - 30.0)/(CAL_ADC_20T85 - CAL_ADC_20T30)) + 30.0;
+float cal_temp_20 = (analogRead(A10) - CAL_ADC_20T30)*((85.0 - 30.0)/(CAL_ADC_20T85 - CAL_ADC_20T30)) + 30.0;
 Serial.print("Internal MCU Temperature: "); 
 Serial.print(cal_temp_20); Serial.println(" *C"); //Celsius. Convert accordingly.
 ```
